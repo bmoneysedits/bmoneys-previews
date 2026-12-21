@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Photos | Sample design: Envy Nails</title><meta name="description" content="Envy Nails in Brick. Call, get directions and see hours."><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap"><style>/* Hallmark v2.0.0 · theme: Hedgerow (dealt 3/3, barbers) + Atelier (picked, salons) + Solstice (dealt 1/3, food) · posture: restrained · hero: poster · nav: wordmark, four section links and a call button · footer: address block over two sample lines · job: visit · signature: a full-bleed photo of the trade under a solid name panel, with today's hours lit from the visitor's day */
+/* critique: pictures are labeled Unsplash stock (the shop's own photos are off limits); facts come only from research, so sections drop out when a fact is missing */
+/* Hallmark · waive 59 · the today strip under the hero · the hours strip belongs to the hero, so it sits close under it */
+/* Hallmark · waive 77 · a short services or menu list · the list shows only researched items, never padded; call for the rest */
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; scrollbar-color: var(--color-muted) var(--color-paper); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+*, *::before, *::after { box-sizing: border-box; }
+::selection { background: var(--fill); color: var(--color-ink); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font: 400 1.0625rem/1.6 var(--font-body); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, .map:focus, .map:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+h1, h2, .mark, .figure { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display);
+  color: var(--color-ink); margin: 0; line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); overflow-wrap: normal; }
+h1.long { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h1.xlong { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+.notice { background: var(--color-paper-2); color: var(--color-muted); font-size: 0.8125rem; line-height: 1.35; text-align: center; padding: 0.5rem 1.25rem; }
+.top { position: sticky; top: 0; z-index: 5; background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+.top .wrap { display: flex; align-items: center; gap: 1.75rem; min-height: 4.25rem; }
+.mark { font-size: 1.25rem; line-height: 1.15; margin-right: auto; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .wrap { flex-wrap: wrap; }
+.links { display: flex; order: 3; width: 100%; gap: 1.5rem; font-size: 0.9375rem; overflow-x: auto; padding: 0 0 0.75rem; scrollbar-width: none; }
+.links a { white-space: nowrap; }
+.links a { text-decoration: none; color: var(--color-ink); }
+.links a:hover { text-decoration: underline; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.625rem; border-radius: var(--radius-btn);
+  border: 1.5px solid var(--btn-line); background: var(--btn-bg); color: var(--btn-ink); font: 600 1rem/1 var(--font-body); text-decoration: none; white-space: nowrap; }
+.btn:hover { background: var(--btn-hover); border-color: var(--btn-hover); text-decoration: none; }
+.btn--plain { background: transparent; color: var(--btn2-ink); border-color: currentColor; }
+.btn--plain:hover { background: var(--color-paper-3); border-color: currentColor; }
+.btn--sm { min-height: 2.75rem; padding: 0 1.25rem; font-size: 0.9375rem; }
+.btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.btn:active, .callbar:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: no-preference) { .btn { transition: background-color 160ms ease-out, border-color 160ms ease-out; } }
+.hero { position: relative; display: grid; padding-bottom: clamp(2rem, 6vw, 3.5rem); }
+.hero .shot { height: 56svh; min-height: 17rem; max-height: 34rem; overflow: hidden; }
+.hero .shot img { height: 100%; }
+.hero-in { position: relative; margin-top: -4.5rem; width: 100%; }
+.panel { background: var(--color-paper); padding: clamp(1.5rem, 4vw, 2.75rem); max-width: 38rem;
+  box-shadow: 0 24px 48px -28px var(--shadow-ink); }
+.panel .lede { margin-bottom: 1.75rem; }
+@media (prefers-reduced-motion: no-preference) { .hero .shot img { animation: settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both; } }
+@keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
+.lede { font-size: clamp(1.125rem, 1.8vw, 1.3125rem); max-width: 32ch; margin: 1.25rem 0 2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.shot { margin: 0; position: relative; min-width: 0; }
+.shot img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-img); }
+.facts { list-style: none; margin: clamp(1rem, 3vw, 2rem) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+.fact { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; align-items: center; padding: 1.25rem 0; min-width: 0; }
+.fact + .fact { border-top: 1px solid var(--color-rule); }
+.ico { grid-row: 1 / 3; width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: var(--color-ink); }
+.ico svg { width: 1.375rem; height: 1.375rem; }
+.fact-label { font-size: 0.9375rem; color: var(--color-muted); }
+.fact-value { font: var(--display-weight) clamp(1.375rem, 2.4vw, 1.75rem)/1.15 var(--font-display); color: var(--color-ink); overflow-wrap: break-word; }
+.fact a { white-space: nowrap; }
+.block { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.block--alt { background: var(--color-paper-2); }
+.two { display: grid; gap: 2.5rem; align-items: center; }
+.two--top { align-items: start; }
+.narrow > * { max-width: 40rem; }
+.prose { font-size: 1.1875rem; max-width: 36ch; margin: 1.25rem 0 0; }
+.good { display: grid; gap: 0; margin: 2rem 0 0; border-top: 1px solid var(--color-rule); }
+.good div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 1rem; padding: 0.875rem 0; border-bottom: 1px solid var(--color-rule); }
+.good dt { color: var(--color-muted); }
+.good dd { margin: 0; color: var(--color-ink); font-weight: 600; }
+.rows { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1.5px solid var(--color-ink); }
+.rows li { display: flex; align-items: baseline; gap: 0.75rem; padding: 1.125rem 0; border-bottom: 1px solid var(--color-rule); break-inside: avoid; }
+.rows .dots { flex: 1 1 1.5rem; min-width: 1.5rem; border-bottom: 2px dotted var(--color-rule); }
+.rows .price { flex: none; }
+.rows .item { font: var(--display-weight) clamp(1.375rem, 2.4vw, 1.75rem)/1.2 var(--font-display); color: var(--color-ink); }
+.rows .price { font-variant-numeric: tabular-nums; color: var(--color-ink); font-weight: 600; }
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; margin-top: 2rem; }
+.gallery .shot:first-child { grid-column: 1 / -1; }
+.gallery img { aspect-ratio: 4 / 3; }
+.gallery .shot { overflow: hidden; }
+.note { font-size: 0.9375rem; color: var(--color-muted); margin: 1rem 0 0; }
+.hours { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1.5px solid var(--color-ink); }
+.hours li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; padding: 0.875rem 0.75rem; border-bottom: 1px solid var(--color-rule); }
+.hours .day { font-weight: 600; color: var(--color-ink); }
+.hours .time { font-variant-numeric: tabular-nums; }
+.hours .is-today { background: var(--fill); }
+.map { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; background: var(--color-paper-3); }
+.addr { font: var(--display-weight) clamp(1.375rem, 2.4vw, 1.75rem)/1.25 var(--font-display); color: var(--color-ink); margin: 1.5rem 0; }
+.band { background: var(--band-bg); color: var(--band-ink); padding: clamp(4rem, 9vw, 7rem) 0; }
+.band h2, .band .figure { color: var(--band-ink); }
+.band a:focus-visible { outline-color: var(--band-focus); }
+.figure { display: inline-block; font-size: clamp(2.25rem, 8vw, 5.5rem); line-height: 1; margin: 1.5rem 0 2rem; text-decoration: none; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.figure:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.band .more { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 1.0625rem; }
+.foot { padding: 3rem 0 6.5rem; font-size: 0.9375rem; color: var(--color-muted); border-top: 1px solid var(--color-rule); }
+.foot .wrap { display: grid; gap: 1.5rem; }
+.foot p { margin: 0.25rem 0; }
+.foot strong { color: var(--color-ink); font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.25rem; }
+.callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; justify-content: center; align-items: center; min-height: 3.75rem;
+  background: var(--btn-bg); color: var(--btn-ink); font: 600 1.0625rem/1 var(--font-body); text-decoration: none; }
+.callbar:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -6px; }
+@media (min-width: 640px) {
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fact + .fact { border-top: 0; border-left: 1px solid var(--color-rule); padding-left: 1.5rem; }
+  .rows--two { column-count: 2; column-gap: 3.5rem; }
+  .gallery { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .gallery .shot:first-child { grid-column: 1; grid-row: 1 / 3; }
+  .gallery .shot:first-child img { aspect-ratio: auto; height: 100%; }
+  .fact { padding-right: 1.5rem; }
+}
+@media (min-width: 960px) {
+  .top .wrap { flex-wrap: nowrap; }
+  .links { order: 0; width: auto; padding: 0; overflow: visible; }
+  .hero { min-height: min(calc(100svh - 7rem), 46rem); align-items: end; padding-bottom: 0; }
+  .hero .shot { position: absolute; inset: 0; height: auto; max-height: none; }
+  .hero-in { margin-top: 0; padding-top: 6rem; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
+  .callbar { display: none; }
+  .foot { padding-bottom: 3rem; }
+  .foot .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* --- detail pass: page headers, story, ways to book, Q&A, contact, ornaments --- */
+.hero--page { min-height: 0; }
+.hero--page .shot { height: 34svh; min-height: 12rem; max-height: 22rem; }
+.story { font-size: 1.1875rem; max-width: 40ch; margin: 1.25rem 0 0; }
+.story + .story { margin-top: 1rem; }
+.more-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.75rem; font-weight: 600; color: var(--color-ink); }
+.more-link svg { width: 1.125rem; height: 1.125rem; }
+.ways { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1.5px solid var(--color-ink); }
+.way { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.25rem; padding: 1.5rem 0; border-bottom: 1px solid var(--color-rule); min-width: 0; }
+.way .ico { grid-row: 1 / 4; }
+.way h3 { margin: 0; font: var(--display-weight) 1.5rem/1.2 var(--font-display); color: var(--color-ink); }
+.way p { margin: 0; }
+.way .btn { justify-self: start; margin-top: 0.75rem; }
+.faq { margin: 2rem 0 0; border-top: 1.5px solid var(--color-ink); max-width: 48rem; }
+.faq details { border-bottom: 1px solid var(--color-rule); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.25rem 0; font: var(--display-weight) clamp(1.25rem, 2.2vw, 1.5rem)/1.25 var(--font-display); color: var(--color-ink); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.faq summary svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.faq details[open] summary svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) { .faq summary svg { transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); } }
+.faq p { margin: 0 0 1.25rem; max-width: 60ch; }
+.contact { margin: 2rem 0 0; border-top: 1.5px solid var(--color-ink); }
+.contact div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; align-items: center; padding: 1.125rem 0; border-bottom: 1px solid var(--color-rule); }
+.contact dt { grid-row: 1 / 3; }
+.contact dd { margin: 0; color: var(--color-ink); font-weight: 600; overflow-wrap: anywhere; }
+.contact dd.label { font-weight: 400; color: var(--color-muted); font-size: 0.9375rem; }
+.links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.block h2::after { content: ""; display: block; width: 4rem; height: 6px; margin-top: 1rem; }
+.band h2::after { display: none; }
+.t-hedgerow .block h2::after { background: repeating-linear-gradient(135deg, var(--color-accent) 0 6px, var(--color-ink) 6px 12px); border-radius: 3px; }
+.t-atelier .block h2::after { height: 1px; width: 5rem; background: var(--color-ink); box-shadow: 2.75rem 0 0 0 var(--color-paper), 2.75rem 0 0 1px var(--color-accent); }
+.t-solstice .block h2::after { height: 4px; background: repeating-linear-gradient(90deg, var(--color-accent) 0 10px, transparent 10px 16px); }
+@media (min-width: 760px) {
+  .ways { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: 2.5rem; }
+  .gallery--all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gallery--all .shot:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+}
+:root {
+  --color-paper: oklch(94.5% 0.012 50); --color-paper-2: oklch(91.5% 0.016 45); --color-paper-3: oklch(88% 0.025 30);
+  --color-ink: oklch(19% 0.024 52); --color-ink-2: oklch(31% 0.018 54); --color-muted: oklch(45% 0.014 60); --color-rule: oklch(80% 0.015 50);
+  --color-accent: oklch(41% 0.075 248); --color-accent-ink: oklch(96% 0.008 76); --color-focus: oklch(50% 0.095 248);
+  --btn-bg: var(--color-ink); --btn-ink: var(--color-paper); --btn-line: var(--color-ink); --btn-hover: var(--color-ink-2);
+  --btn2-ink: var(--color-ink); --band-bg: var(--color-ink); --band-ink: var(--color-paper); --band-focus: var(--color-paper);
+  --fill: var(--color-paper-3); --font-display: "Sentient", Georgia, serif; --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --display-weight: 300; --tracking-display: -0.018em; --radius-btn: 3px; --radius-img: 0; --shadow-ink: oklch(15% 0.02 50 / 0.45);
+}</style></head><body class="t-atelier"><div class="notice">Sample design by bmoneys Designs. This is not the official website of Envy Nails and is not affiliated with or endorsed by them.</div><header class="top"><div class="wrap"><a class="mark" href="../">Envy Nails</a><nav class="links" aria-label="Pages"><a href=".././">Home</a><a href="../menu/">Services</a><a href="../photos/" aria-current="page">Photos</a><a href="../contact/">Contact</a></nav><a class="btn btn--sm" href="tel:8482323008">Call</a></div></header><main><section class="hero hero--page"><figure class="shot"><img src="https://images.unsplash.com/photo-1633681138600-295fcd688876?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1633681138600-295fcd688876?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1633681138600-295fcd688876?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1633681138600-295fcd688876?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="100vw" alt="Bright salon stations" fetchpriority="high" decoding="async"></figure><div class="wrap hero-in"><div class="panel"><h1>Photos</h1><p class="lede">Envy Nails</p></div></div></section><section class="block block--alt" id="photos"><div class="wrap"><h2>Photos</h2><div class="gallery gallery--all"><figure class="shot"><img src="https://images.unsplash.com/photo-1658051054903-a30911f121d3?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1658051054903-a30911f121d3?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1658051054903-a30911f121d3?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1658051054903-a30911f121d3?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="(min-width: 960px) 50vw, 100vw" alt="Hands with freshly painted nails" loading="lazy" decoding="async"></figure><figure class="shot"><img src="https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="(min-width: 960px) 50vw, 100vw" alt="Nail technician at work" loading="lazy" decoding="async"></figure><figure class="shot"><img src="https://images.unsplash.com/photo-1633681138600-295fcd688876?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1633681138600-295fcd688876?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1633681138600-295fcd688876?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1633681138600-295fcd688876?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="(min-width: 960px) 50vw, 100vw" alt="Bright salon stations" loading="lazy" decoding="async"></figure><figure class="shot"><img src="https://images.unsplash.com/photo-1706629503634-2de20b65080e?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1706629503634-2de20b65080e?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1706629503634-2de20b65080e?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1706629503634-2de20b65080e?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="(min-width: 960px) 50vw, 100vw" alt="Salon chairs and mirrors" loading="lazy" decoding="async"></figure><figure class="shot"><img src="https://images.unsplash.com/photo-1636019411401-82485711b6ba?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1636019411401-82485711b6ba?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1636019411401-82485711b6ba?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1636019411401-82485711b6ba?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="(min-width: 960px) 50vw, 100vw" alt="Bottles of nail polish in deep colors" loading="lazy" decoding="async"></figure><figure class="shot"><img src="https://images.unsplash.com/photo-1717528611851-ada2ee28d00c?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1717528611851-ada2ee28d00c?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1717528611851-ada2ee28d00c?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1717528611851-ada2ee28d00c?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="(min-width: 960px) 50vw, 100vw" alt="Jars of nail glitter" loading="lazy" decoding="async"></figure></div><p class="note">Sample photos from Unsplash. Your own photos go here.</p></div></section><section class="band" id="contact"><div class="wrap"><h2>Give us a call</h2><a class="figure" href="tel:8482323008">(848) 232-3008</a><div class="more"><a href="http://facebook.com/Envynails2017">Follow us on Facebook</a></div></div></section></main><footer class="foot"><div class="wrap"><div><strong>Envy Nails</strong><p>180 Drum Point Rd, Brick Township, NJ 08723</p><p><a href="tel:8482323008">(848) 232-3008</a></p></div><div><p>Sample made by bmoneys Designs. Not affiliated with Envy Nails.</p><p>Sample photos from Unsplash. Map data from Google.</p></div></div></footer><a class="callbar" href="tel:8482323008">Tap to call</a><script>(function(){var d=String(new Date().getDay()),t=document.querySelector('[data-today]');
+document.querySelectorAll('[data-days]').forEach(function(r){if(r.getAttribute('data-days').split(' ').indexOf(d)>-1){
+r.classList.add('is-today');if(t)t.textContent=r.getAttribute('data-time');}});})();</script></body></html>
