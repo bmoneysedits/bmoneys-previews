@@ -1,23 +1,90 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Sample design: La Bella</title><meta name="description" content="La Bella in Lakewood. Call, get directions and see hours."><style>:root{--accent:#be185d;--soft:#fdf2f8;--ink:#1f1720}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-color:var(--ink);background:#fff;line-height:1.55;font-size:18px}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{background:var(--soft);padding:48px 0 36px;border-bottom:4px solid var(--accent)}
-h1{font-size:2.2rem;margin:0 0 6px;line-height:1.15}.town{margin:0;color:#555}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none}
-.btn.main{background:var(--accent);color:#fff}.btn.alt{border:2px solid var(--accent);color:var(--accent)}
-section{padding:30px 0;border-bottom:1px solid #eee}h2{font-size:1.35rem;margin:0 0 12px;color:var(--accent)}
-ul{padding-left:20px;margin:0}li{margin:4px 0}
-.hours li{list-style:none;margin-left:-20px}
-blockquote{margin:0 0 14px;padding:14px 18px;background:var(--soft);border-radius:10px}
-blockquote footer{font-size:.9rem;color:#666;margin-top:6px}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.photos img{width:100%;height:180px;object-fit:cover;border-radius:10px}
-.callbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:var(--accent);text-align:center}
-.callbar a{color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none}
-.notice{background:#111827;color:#fff;font-size:.85rem;text-align:center;padding:8px 14px}
-.sample{padding:30px 0 90px;text-align:center;color:#888;font-size:.85rem}
-@media(min-width:800px){.callbar{display:none}.sample{padding-bottom:30px}}
-</style></head><body><div class="notice">Sample design by bmoneys Designs. This is not the official website of La Bella and is not affiliated with or endorsed by them.</div><header><div class="wrap"><h1>La Bella</h1><p class="town">Lakewood, NJ</p><div class="cta"><a class="btn main" href="tel:7329050947">Call (732) 905-0947</a><a class="btn alt" href="#visit">Directions</a></div></div></header><section><div class="wrap"><h2>About us</h2><p>La Bella is a beauty salon and barber shop on Clifton Avenue in Lakewood, open seven days a week.</p></div></section><section><div class="wrap"><h2>Services</h2><ul class=""><li>Beauty salon</li><li>Barber services</li><li>Hair salon</li></ul></div></section><section><div class="wrap"><h2>Hours</h2><ul class="hours"><li>Mon-Thu 9am-9pm</li><li>Fri-Sat 8am-9pm</li><li>Sun 8am-8pm</li></ul></div></section><div id="visit"><section><div class="wrap"><h2>Visit us</h2><p>200 Clifton Ave C, Lakewood, NJ 08701<br><a href="https://www.google.com/maps/search/?api=1&amp;query=200+Clifton+Ave+C%2C+Lakewood%2C+NJ+08701">Get directions</a></p><p><a href="tel:7329050947">(732) 905-0947</a></p></div></section></div><p class="sample">Sample made by bmoneys Designs</p><div class="callbar"><a href="tel:7329050947">Tap to call</a></div></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Sample design: La Bella</title><meta name="description" content="La Bella in Lakewood. Call, get directions and see hours."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;900&display=swap"><style>/* Hallmark v2.0.0 · theme: Brutal (dealt 2/3, salons and default) + Riso (dealt 2/3, food) · posture: committed · hero: poster · nav: wordmark and a call button · footer: two plain lines · job: visit · signature: today's hours, lit from the visitor's day */
+/* critique: no photographs by rule (no third-party images); the map is the one picture, so type scale and boxed cells carry the page */
+/* Hallmark · waive 77 · a one-item services list · the list shows only researched items, never padded; call for the rest */
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-ink) var(--color-paper); }
+::selection { background: var(--color-fill); color: var(--color-ink); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 1.0625rem/1.5 var(--font-body); }
+a { color: inherit; text-underline-offset: 0.18em; }
+.map:focus, .map:focus-visible, a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+h1, h2, .mark, .big { text-wrap: balance; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display);
+  text-transform: var(--head-case); margin: 0; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: clamp(2.75rem, 9vw, 6.5rem); line-height: 0.95; }
+h1.long { font-size: clamp(2.25rem, 6.5vw, 4.75rem); }
+h1.xlong { font-size: clamp(2rem, 5vw, 3.75rem); }
+h2 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1; }
+.notice { background: var(--color-ink); color: var(--color-paper); font-size: 0.8125rem; line-height: 1.35; text-align: center; padding: 0.5rem 1.25rem; }
+.nav { border-bottom: var(--frame) solid var(--color-rule); }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4.25rem; }
+.mark { font-size: 1.125rem; line-height: 1.1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.5rem;
+  font: 700 1rem/1 var(--font-display); text-decoration: none; border: var(--frame) solid var(--color-ink);
+  border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
+.btn--main { background: var(--color-main); color: var(--color-main-ink); border-color: var(--color-main); }
+.btn:hover { background: var(--color-hover); color: var(--color-hover-ink); border-color: var(--color-ink); }
+.btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.btn:active { transform: translate(1px, 1px); }
+@media (prefers-reduced-motion: no-preference) { .btn { transition: background-color var(--dur), color var(--dur); } }
+.hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0; min-height: min(calc(100svh - 7rem), 40rem); display: grid; align-items: center; }
+.hero .wrap { display: grid; gap: 2.5rem; }
+.lede { font-size: clamp(1.125rem, 2vw, 1.375rem); max-width: 34ch; margin: 1.25rem 0 2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.cells { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--frame); margin: 0;
+  background: var(--color-rule); border: var(--frame) solid var(--color-rule); }
+.cell { background: var(--color-paper); padding: 1.5rem; min-width: 0; }
+.cell dt { font-size: 0.9375rem; color: var(--color-muted); }
+.cell dd { margin: 0.5rem 0 0; font: 700 1.25rem/1.2 var(--font-display); overflow-wrap: break-word; }
+.cell--lead { grid-column: 1 / -1; background: var(--color-fill); }
+.cell--lead dt { color: var(--color-ink); }
+.cell--lead dd { font-weight: var(--display-weight); font-size: clamp(2rem, 5vw, 3rem); line-height: 1; letter-spacing: var(--tracking-display); }
+.cell--ink { background: var(--color-ink); color: var(--color-paper); }
+.cell--ink dt { color: var(--color-paper); }
+.cell--ink a, .big, .callbar { white-space: nowrap; }
+.cell--ink a:focus-visible, .band a:focus-visible { outline-color: var(--color-paper); }
+.block { padding: clamp(3rem, 8vw, 6rem) 0; border-top: var(--frame) solid var(--color-rule); }
+.split { display: grid; gap: 3.5rem; }
+.rows { list-style: none; margin: 2rem 0 0; padding: 0; border: var(--frame) solid var(--color-rule); }
+.rows li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; border-top: var(--rule-hair) solid var(--color-rule); }
+.rows li:first-child { border-top: 0; }
+.num { font: var(--display-weight) 1.75rem/1 var(--font-display); font-variant-numeric: tabular-nums; padding: 1.25rem; border-right: var(--rule-hair) solid var(--color-rule); }
+.item { font: 700 clamp(1.25rem, 2.5vw, 1.625rem)/1.2 var(--font-display); padding: 1.25rem; }
+.hours li { grid-template-columns: minmax(0, 1fr) auto; padding: 1rem 1.25rem; gap: 1rem; }
+.hours .day { font: 700 1.125rem/1.2 var(--font-display); }
+.hours .time { font-variant-numeric: tabular-nums; }
+.hours .is-today { background: var(--color-fill); }
+.visit { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.map { display: block; width: 100%; aspect-ratio: 4 / 3; border: var(--frame) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.visit .cells { grid-template-columns: minmax(0, 1fr); align-self: start; }
+.band { background: var(--color-ink); color: var(--color-paper); padding: clamp(3.5rem, 9vw, 7rem) 0; }
+.band p { margin: 0 0 1rem; font-size: 1.125rem; }
+.big { display: inline-block; font-size: clamp(1.75rem, 9.5vw, 6rem); line-height: 1; text-decoration: none; font-variant-numeric: tabular-nums; }
+.big:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+.foot { padding: 2rem 0 6rem; font-size: 0.9375rem; color: var(--color-muted); }
+.foot p { margin: 0.25rem 0; }
+.callbar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center;
+  min-height: 3.75rem; background: var(--color-main); color: var(--color-main-ink); font: 700 1.125rem/1 var(--font-display);
+  text-decoration: none; border-top: var(--frame) solid var(--color-ink); }
+.callbar:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -6px; }
+@media (min-width: 480px) { .hero .cells { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .visit { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .callbar { display: none; }
+  .foot { padding-bottom: 2rem; }
+}
+:root {
+  --color-paper: oklch(97.5% 0.006 95); --color-paper-2: oklch(94% 0.007 95);
+  --color-ink: oklch(10% 0.006 95); --color-muted: oklch(40% 0.008 95); --color-rule: oklch(10% 0.006 95);
+  --color-accent: oklch(90% 0.19 105); --color-accent-ink: oklch(10% 0.006 95); --color-focus: oklch(48% 0.1 110);
+  --color-main: var(--color-ink); --color-main-ink: var(--color-paper); --color-fill: var(--color-accent);
+  --color-hover: var(--color-accent); --color-hover-ink: var(--color-ink);
+  --font-display: "Libre Franklin", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --display-weight: 900; --tracking-display: -0.03em; --radius-card: 0; --frame: 3px; --rule-hair: 1px;
+  --dur: 0s; --head-case: uppercase;
+}</style></head><body class="t-brutal"><div class="notice">Sample design by bmoneys Designs. This is not the official website of La Bella and is not affiliated with or endorsed by them.</div><header class="nav"><div class="wrap"><span class="mark">La Bella</span><a class="btn btn--main" href="tel:7329050947">Call</a></div></header><main><section class="hero"><div class="wrap"><div><h1 class="">La Bella</h1><p class="lede">La Bella is a beauty salon and barber shop on Clifton Avenue in Lakewood, open seven days a week.</p><div class="actions"><a class="btn btn--main" href="tel:7329050947">Call (732) 905-0947</a><a class="btn" href="#visit">Directions</a></div></div><dl class="cells"><div class="cell cell--lead"><dt>Today</dt><dd data-today>See hours below</dd></div><div class="cell"><dt>Where</dt><dd>Lakewood, NJ</dd></div><div class="cell cell--ink"><dt>Call</dt><dd><a href="tel:7329050947">(732) 905-0947</a></dd></div></dl></div></section><section class="block"><div class="wrap split"><div><h2>Services</h2><ol class="rows"><li><span class="num">01</span><span class="item">Beauty salon</span></li><li><span class="num">02</span><span class="item">Barber services</span></li><li><span class="num">03</span><span class="item">Hair salon</span></li></ol></div><div><h2>Hours</h2><ul class="rows hours"><li data-days="1 2 3 4" data-time="9am-9pm"><span class="day">Mon-Thu</span><span class="time">9am-9pm</span></li><li data-days="5 6" data-time="8am-9pm"><span class="day">Fri-Sat</span><span class="time">8am-9pm</span></li><li data-days="0" data-time="8am-8pm"><span class="day">Sun</span><span class="time">8am-8pm</span></li></ul></div></div></section><section class="block" id="visit"><div class="wrap"><h2>Find us</h2><div class="visit"><iframe class="map" tabindex="-1" title="Map of 200 Clifton Ave C, Lakewood, NJ 08701" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=200+Clifton+Ave+C%2C+Lakewood%2C+NJ+08701&amp;output=embed"></iframe><dl class="cells"><div class="cell"><dt>Address</dt><dd>200 Clifton Ave C, Lakewood, NJ 08701</dd></div><div class="cell"><dd><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=200+Clifton+Ave+C%2C+Lakewood%2C+NJ+08701">Get directions</a></dd></div></dl></div></div></section><section class="band"><div class="wrap"><p>La Bella, Lakewood</p><a class="big" href="tel:7329050947">(732) 905-0947</a></div></section></main><footer class="foot"><div class="wrap"><p>Sample made by bmoneys Designs.</p><p>Not affiliated with La Bella. Map data from Google.</p></div></footer><a class="callbar" href="tel:7329050947">Tap to call</a><script>(function(){var d=String(new Date().getDay()),t=document.querySelector('[data-today]');
+document.querySelectorAll('[data-days]').forEach(function(r){if(r.getAttribute('data-days').split(' ').indexOf(d)>-1){
+r.classList.add('is-today');if(t)t.textContent=r.getAttribute('data-time');}});})();</script></body></html>
