@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Services | Sample design: Nails 4 U</title><meta name="description" content="Nails 4 U in Toms River. Call, get directions and see hours."><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;display=swap"><style>/* Hallmark v2.0.0 · theme: Hedgerow (dealt 3/3, barbers) + Atelier (picked, salons) + Solstice (dealt 1/3, food) · posture: restrained · hero: poster · nav: wordmark, four section links and a call button · footer: address block over two sample lines · job: visit · signature: a full-bleed photo of the trade under a solid name panel, with today's hours lit from the visitor's day */
 /* critique: pictures are labeled Unsplash stock (the shop's own photos are off limits); facts come only from research, so sections drop out when a fact is missing */
 /* Hallmark · waive 59 · the today strip under the hero · the hours strip belongs to the hero, so it sits close under it */
+/* Hallmark · waive 81 · the name panel's moving border · the panel holds the name and call buttons; the border is its only gradient */
 /* Hallmark · waive 77 · a short services or menu list · the list shows only researched items, never padded; call for the rest */
 html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; scrollbar-color: var(--color-muted) var(--color-paper); }
@@ -46,7 +47,6 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
   box-shadow: 0 24px 48px -28px var(--shadow-ink); }
 .panel .lede { margin-bottom: 1.75rem; }
 @media (prefers-reduced-motion: no-preference) { .hero .shot img { animation: settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both; } }
-@keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
 .lede { font-size: clamp(1.125rem, 1.8vw, 1.3125rem); max-width: 32ch; margin: 1.25rem 0 2rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .shot { margin: 0; position: relative; min-width: 0; }
@@ -160,6 +160,71 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
   .gallery--all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gallery--all .shot:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
 }
+
+/* --- advanced pass: motion, interaction, premium surface --- */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@view-transition { navigation: auto; }
+.mark { view-transition-name: brand; }
+.hero .shot { view-transition-name: hero-photo; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+.top { background: color-mix(in oklab, var(--color-paper) 78%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+.top.is-small { box-shadow: 0 12px 32px -20px var(--shadow-ink); }
+.top.is-small .wrap { min-height: 3.5rem; }
+@media (prefers-reduced-motion: no-preference) { .top { transition: box-shadow 200ms ease-out; } }
+.mode { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; border: 1px solid var(--color-rule);
+  background: transparent; color: var(--color-ink); cursor: pointer; padding: 0; }
+.mode svg { width: 1.25rem; height: 1.25rem; }
+.mode:hover { background: var(--fill); }
+.mode:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.mode .i-sun, [data-mode="alt"] .mode .i-moon { display: none; }
+[data-mode="alt"] .mode .i-sun { display: block; }
+.panel { border: 1.5px solid transparent;
+  background: linear-gradient(var(--color-paper), var(--color-paper)) padding-box,
+    conic-gradient(from var(--spin), var(--color-accent), transparent 22%, transparent 50%, var(--color-accent) 72%, transparent) border-box; }
+button:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.status { display: inline-flex; align-items: center; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0.375rem 0.875rem; border-radius: 999px;
+  background: var(--fill); color: var(--color-ink); font: 600 0.9375rem/1.2 var(--font-body); }
+.status svg { width: 1rem; height: 1rem; }
+.status.is-open { background: var(--btn-bg); color: var(--btn-ink); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: var(--grain, 0.06); mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.msearch { margin: 1.5rem 0 0; max-width: 26rem; }
+.msearch label { display: block; font-size: 0.9375rem; color: var(--color-muted); margin-bottom: 0.375rem; }
+.msearch input { width: 100%; min-height: 3rem; padding: 0 1rem; border-radius: var(--radius-btn); border: 1px solid var(--color-rule);
+  background: var(--color-paper-2); color: var(--color-ink); font: 400 1rem var(--font-body); border-color: var(--color-muted); }
+.msearch input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.msearch p { margin: 0.75rem 0 0; color: var(--color-muted); }
+.js .gallery img { cursor: zoom-in; }
+.gallery img:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.lb { border: 0; padding: 0; width: min(92vw, 72rem); max-width: none; max-height: none; background: transparent; color: var(--scrim-ink); overflow: visible; }
+.lb::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.lb figure { margin: 0; }
+.lb img { width: 100%; max-height: 80vh; object-fit: contain; }
+.lb figcaption { text-align: center; margin-top: 0.75rem; font-size: 0.9375rem; }
+.lb-btn { position: fixed; top: 50%; translate: 0 -50%; width: 3rem; height: 3rem; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: var(--color-paper); color: var(--color-ink); cursor: pointer; padding: 0; }
+.lb-btn svg { width: 1.375rem; height: 1.375rem; }
+.lb-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.lb-prev { left: 1rem; } .lb-next { right: 1rem; } .lb-close { top: 1rem; right: 1rem; translate: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .panel { animation: spin 9s linear infinite; }
+  .panel h1 { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+  .panel .lede, .panel .status { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
+  .panel .actions { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+  .js .reveal { opacity: 0; translate: 0 1.5rem; transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), translate 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .js .reveal.in { opacity: 1; translate: 0 0; }
+  .gallery .shot img { transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .gallery .shot:hover img { scale: 1.05; }
+  .lb[open] { animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @supports (animation-timeline: scroll()) {
+    .hero .shot img { animation: settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both, drift linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 90vh; }
+  }
+}
+@keyframes settle { from { scale: 1.06; } to { scale: 1; } }
+@keyframes drift { to { translate: 0 12%; } }
+@keyframes rise { from { opacity: 0; translate: 0 0.6em; clip-path: inset(0 0 100% 0); } to { opacity: 1; translate: 0 0; clip-path: inset(0 0 -20% 0); } }
+@keyframes spin { to { --spin: 360deg; } }
 :root {
   --color-paper: oklch(94.5% 0.012 50); --color-paper-2: oklch(91.5% 0.016 45); --color-paper-3: oklch(88% 0.025 30);
   --color-ink: oklch(19% 0.024 52); --color-ink-2: oklch(31% 0.018 54); --color-muted: oklch(45% 0.014 60); --color-rule: oklch(80% 0.015 50);
@@ -167,7 +232,56 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
   --btn-bg: var(--color-ink); --btn-ink: var(--color-paper); --btn-line: var(--color-ink); --btn-hover: var(--color-ink-2);
   --btn2-ink: var(--color-ink); --band-bg: var(--color-ink); --band-ink: var(--color-paper); --band-focus: var(--color-paper);
   --fill: var(--color-paper-3); --font-display: "Sentient", Georgia, serif; --font-body: "Hanken Grotesk", system-ui, sans-serif;
-  --display-weight: 300; --tracking-display: -0.018em; --radius-btn: 3px; --radius-img: 0; --shadow-ink: oklch(15% 0.02 50 / 0.45);
-}</style></head><body class="t-atelier"><div class="notice">Sample design by bmoneys Designs. This is not the official website of Nails 4 U and is not affiliated with or endorsed by them.</div><header class="top"><div class="wrap"><a class="mark" href="../">Nails 4 U</a><nav class="links" aria-label="Pages"><a href=".././">Home</a><a href="../menu/" aria-current="page">Services</a><a href="../photos/">Photos</a><a href="../contact/">Contact</a></nav><a class="btn btn--sm" href="tel:7329988048">Call</a></div></header><main><section class="hero hero--page"><figure class="shot"><img src="https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="100vw" alt="Nail technician at work" fetchpriority="high" decoding="async"></figure><div class="wrap hero-in"><div class="panel"><h1>Services</h1><p class="lede">Nails 4 U</p></div></div></section><section class="block"><div class="wrap"><div id="menu"><h2>Services</h2><ul class="rows"><li><span class="item">Manicures</span></li><li><span class="item">Dip powder</span></li><li><span class="item">Nail extensions</span></li></ul></div></div></section><section class="band" id="contact"><div class="wrap"><h2>Give us a call</h2><a class="figure" href="tel:7329988048">(732) 998-8048</a><div class="more"></div></div></section></main><footer class="foot"><div class="wrap"><div><strong>Nails 4 U</strong><p>886 Fischer Blvd Ste 3, Toms River, NJ 08753</p><p><a href="tel:7329988048">(732) 998-8048</a></p></div><div><p>Sample made by bmoneys Designs. Not affiliated with Nails 4 U.</p><p>Sample photos from Unsplash. Map data from Google.</p></div></div></footer><a class="callbar" href="tel:7329988048">Tap to call</a><script>(function(){var d=String(new Date().getDay()),t=document.querySelector('[data-today]');
+  --display-weight: 300; --tracking-display: -0.018em; --radius-btn: 3px; --radius-img: 0; --shadow-ink: oklch(15% 0.02 50 / 0.45); --scrim: oklch(12% 0.01 60 / 0.88); --scrim-ink: oklch(96% 0.01 80);
+}
+:root[data-mode="alt"] {
+  --color-paper: oklch(17% 0.015 50); --color-paper-2: oklch(21% 0.018 50); --color-paper-3: oklch(26% 0.02 40);
+  --color-ink: oklch(95% 0.01 60); --color-ink-2: oklch(86% 0.012 60); --color-muted: oklch(72% 0.012 60); --color-rule: oklch(34% 0.015 50);
+  --color-accent: oklch(72% 0.07 248); --color-accent-ink: oklch(17% 0.015 50); --color-focus: oklch(75% 0.08 248);
+  --btn-bg: oklch(95% 0.01 60); --btn-ink: oklch(17% 0.015 50); --btn-line: oklch(95% 0.01 60); --btn-hover: oklch(86% 0.012 60);
+  --btn2-ink: oklch(95% 0.01 60); --band-bg: oklch(95% 0.01 60); --band-ink: oklch(17% 0.015 50); --band-focus: oklch(41% 0.075 248);
+  --fill: oklch(30% 0.03 30); --shadow-ink: oklch(0% 0 0 / 0.6);
+}</style></head><body class="t-atelier"><div class="notice">Sample design by bmoneys Designs. This is not the official website of Nails 4 U and is not affiliated with or endorsed by them.</div><header class="top"><div class="wrap"><a class="mark" href="../">Nails 4 U</a><nav class="links" aria-label="Pages"><a href=".././">Home</a><a href="../menu/" aria-current="page">Services</a><a href="../photos/">Photos</a><a href="../contact/">Contact</a></nav><button class="mode" type="button" data-mode-toggle hidden aria-label="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="i-moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="i-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><a class="btn btn--sm" href="tel:7329988048">Call</a></div></header><main><section class="hero hero--page"><figure class="shot"><img src="https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1737214475292-949c0bf920b0?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="100vw" alt="Nail technician at work" fetchpriority="high" decoding="async"></figure><div class="wrap hero-in"><div class="panel"><h1>Services</h1><p class="lede">Nails 4 U</p></div></div></section><section class="block"><div class="wrap"><div id="menu"><h2>Services</h2><ul class="rows"><li><span class="item">Manicures</span></li><li><span class="item">Dip powder</span></li><li><span class="item">Nail extensions</span></li></ul></div></div></section><section class="band" id="contact"><div class="wrap"><h2>Give us a call</h2><a class="figure" href="tel:7329988048">(732) 998-8048</a><div class="more"></div></div></section></main><footer class="foot"><div class="wrap"><div><strong>Nails 4 U</strong><p>886 Fischer Blvd Ste 3, Toms River, NJ 08753</p><p><a href="tel:7329988048">(732) 998-8048</a></p></div><div><p>Sample made by bmoneys Designs. Not affiliated with Nails 4 U.</p><p>Sample photos from Unsplash. Map data from Google.</p></div></div></footer><a class="callbar" href="tel:7329988048">Tap to call</a><script>(function(){
+var doc=document.documentElement;doc.classList.add('js');
+try{if(localStorage.getItem('bm-mode')==='alt')doc.setAttribute('data-mode','alt');}catch(e){}
+var tg=document.querySelector('[data-mode-toggle]');
+if(tg){tg.hidden=false;tg.setAttribute('aria-pressed',String(doc.getAttribute('data-mode')==='alt'));
+tg.addEventListener('click',function(){var on=doc.getAttribute('data-mode')!=='alt';
+if(on)doc.setAttribute('data-mode','alt');else doc.removeAttribute('data-mode');
+tg.setAttribute('aria-pressed',String(on));try{localStorage.setItem('bm-mode',on?'alt':'');}catch(e){}});}
+var now=new Date(),d=String(now.getDay()),t=document.querySelector('[data-today]'),today=null;
 document.querySelectorAll('[data-days]').forEach(function(r){if(r.getAttribute('data-days').split(' ').indexOf(d)>-1){
-r.classList.add('is-today');if(t)t.textContent=r.getAttribute('data-time');}});})();</script></body></html>
+r.classList.add('is-today');today=r.getAttribute('data-time');if(t)t.textContent=today;}});
+function mins(s){var m=/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i.exec(s.trim());if(!m)return null;
+var h=+m[1]%12;if(m[3].toLowerCase()==='pm')h+=12;return h*60+(+(m[2]||0));}
+var st=document.querySelector('[data-status]');
+if(st&&today){var p=today.split('-'),txt=null,open=false,cur=now.getHours()*60+now.getMinutes();
+if(today==='Closed')txt='Closed today';
+else if(p.length===2){var a=mins(p[0]),b=mins(p[1]);if(a!==null&&b!==null){if(b<=a)b+=1440;
+if(cur>=a&&cur<b){open=true;txt='Open now, closes '+p[1].trim();}else if(cur<a)txt='Opens today at '+p[0].trim();else txt='Closed for today';}}
+if(txt){st.querySelector('span').textContent=txt;st.hidden=false;if(open)st.classList.add('is-open');}}
+var top=document.querySelector('.top'),busy=false;
+if(top)addEventListener('scroll',function(){if(busy)return;busy=true;requestAnimationFrame(function(){
+top.classList.toggle('is-small',scrollY>40);busy=false;});},{passive:true});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.block h2,.block .story,.rows li,.gallery .shot,.way,.faq details,.fact,.good div,.hours li,.contact div,.addr,.map,.band .figure').forEach(function(el,i){
+el.classList.add('reveal');el.style.transitionDelay=(i%6)*70+'ms';io.observe(el);});}
+var ms=document.querySelector('[data-menu-search]');
+if(ms){ms.hidden=false;var inp=ms.querySelector('input'),none=ms.querySelector('p'),items=document.querySelectorAll('#menu .rows li');
+inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase(),n=0;items.forEach(function(li){
+var hit=!q||li.textContent.toLowerCase().indexOf(q)>-1;li.hidden=!hit;if(hit)n++;});none.hidden=n>0;});}
+var lb=document.querySelector('dialog.lb'),shots=[].slice.call(document.querySelectorAll('.gallery img'));
+if(lb&&lb.showModal&&shots.length){var big=document.createElement('img'),cap=lb.querySelector('figcaption'),i=0,x0=null;
+lb.querySelector('figure').prepend(big);function show(n){i=(n+shots.length)%shots.length;var s=shots[i];big.src=s.currentSrc||s.src;big.alt=s.alt;cap.textContent=s.alt+' ('+(i+1)+' of '+shots.length+')';}
+shots.forEach(function(img,n){img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Enlarge photo: '+img.alt);
+function open(){show(n);lb.showModal();}img.addEventListener('click',open);
+img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
+lb.querySelector('[data-prev]').addEventListener('click',function(){show(i-1);});
+lb.querySelector('[data-next]').addEventListener('click',function(){show(i+1);});
+lb.querySelector('[data-close]').addEventListener('click',function(){lb.close();});
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+lb.addEventListener('pointerdown',function(e){x0=e.clientX;});
+lb.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));});}
+})();</script></body></html>
