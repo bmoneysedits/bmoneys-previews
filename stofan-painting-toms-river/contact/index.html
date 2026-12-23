@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Contact | Sample design: Stofan Painting</title><meta name="description" content="Stofan Painting in Toms River, NJ: services, photos and contact."><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap"><style>/* Hallmark v2.0.0 · theme: Hedgerow (dealt 3/3, barbers) + Atelier (picked, salons) + Solstice (dealt 1/3, food) · posture: restrained · hero: poster · nav: wordmark, four section links and a call button · footer: address block over two sample lines · job: visit · signature: a full-bleed photo of the trade under a solid name panel, with today's hours lit from the visitor's day */
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Contact | Sample design: Stofan Painting</title><meta name="description" content="Stofan Painting in Toms River, NJ: services, photos and contact."><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Figtree:wght@400;600&amp;display=swap"><style>/* Hallmark v2.0.0 · theme: Hedgerow (dealt 3/3, barbers) + Atelier (picked, salons) + Solstice (dealt 1/3, food) · posture: restrained · hero: poster · nav: wordmark, four section links and a call button · footer: address block over two sample lines · job: visit · signature: a full-bleed photo of the trade under a solid name panel, with today's hours lit from the visitor's day */
 /* critique: pictures are labeled Unsplash stock (the shop's own photos are off limits); facts come only from research, so sections drop out when a fact is missing */
 /* Hallmark · waive 59 · the today strip under the hero · the hours strip belongs to the hero, so it sits close under it */
 /* Hallmark · waive 81 · the name panel's moving border · the panel holds the name and call buttons; the border is its only gradient */
@@ -318,23 +318,243 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-event
   .dish-img img { transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
   .dish:hover .dish-img img { scale: 1.06; }
 }
+
+/* --- opening: a pinned stage the page scrolls through, then slides over --- */
+:root { --night: oklch(12% 0.008 60); --glass: oklch(98% 0.005 80 / 0.14); --veil: oklch(10% 0.01 60 / 0.72); --veil-soft: oklch(10% 0.01 60 / 0.28); }
+.cine { position: relative; --p: 0; --q: clamp(0, (var(--p) - 0.08) / 0.42, 1); --q2: clamp(0, (var(--p) - 0.5) / 0.42, 1); }
+.stage { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; background: var(--night); color: var(--scrim-ink); --btn2-ink: var(--scrim-ink); }
+.cine-on .cine { height: 400svh; margin-bottom: -100svh; }
+.cine-on .stage { position: sticky; top: 0; }
+.cine ~ * { position: relative; z-index: 1; }
+:where(.block, .strip) { background: var(--color-paper); }
+.strip { padding: 1px 0; }
+.layer { position: absolute; inset: 0; }
+.layer .shot { height: 100%; }
+.layer .shot img { border-radius: 0; }
+.layer--b, .layer--c { visibility: hidden; }
+.cine-on .layer--b, .cine-on .layer--c { visibility: visible; }
+.shade { position: absolute; inset: 0; background: linear-gradient(to top, var(--veil), var(--veil-soft) 55%, var(--veil)); }
+.cine-copy, .cine-end { position: absolute; inset: 0; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: flex-end;
+  padding-top: 8rem; padding-bottom: calc(var(--head, 6rem) + 5.5rem); }
+.cine-copy { opacity: calc(1 - clamp(0, (var(--p) - 0.22) / 0.2, 1)); transform: translateY(calc(var(--p) * -14rem)); }
+.cine-end { visibility: hidden; opacity: clamp(0, (var(--p) - 0.62) / 0.16, 1); transform: translateY(calc((1 - clamp(0, (var(--p) - 0.62) / 0.3, 1)) * 5rem)); padding-bottom: 7rem; }
+.cine.past .cine-end { visibility: visible; }
+.cine.past .cine-copy, .cine.past .cue { visibility: hidden; }
+.stage h1 { color: var(--scrim-ink); font-size: clamp(3.25rem, 14vw, 11.5rem); line-height: 0.9; }
+.stage h1.long { font-size: clamp(2.75rem, 9.5vw, 8.5rem); }
+.stage h1.xlong { font-size: clamp(2.375rem, 7vw, 6.25rem); line-height: 0.96; }
+.stage .lede { font-size: clamp(1.125rem, 1.7vw, 1.5rem); margin: 2rem 0 1.75rem; max-width: 40ch; }
+.stage .btn--plain { background: var(--glass); border-color: transparent; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.stage .btn--plain:hover { background: var(--veil); }
+.stage a:focus-visible { outline-color: var(--scrim-ink); }
+.stage .status { align-self: flex-start; background: var(--glass); color: var(--scrim-ink); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.cine-end ul { list-style: none; margin: 0 0 2rem; padding: 0; }
+.cine-end li a { display: inline-block; text-decoration: none; font: var(--display-weight) clamp(2.25rem, 7.5vw, 6.5rem)/1.02 var(--font-display); letter-spacing: var(--tracking-display); }
+.cine-end li a:hover { color: var(--color-accent); }
+.cine-end .btn { align-self: flex-start; }
+.cue { display: none; }
+.cine-on .cue { display: flex; align-items: center; gap: 0.75rem; position: absolute; right: clamp(1.25rem, 4vw, 2.5rem); bottom: calc(var(--head, 6rem) + 1.5rem); margin: 0; font-size: 0.9375rem; font-weight: 600; opacity: calc(1 - clamp(0, (var(--p) - 0.12) / 0.15, 1)); }
+.cue::after { content: ""; width: 1.5px; height: 2.5rem; background: currentColor; transform-origin: top; animation: cue 2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@media (max-width: 959px) { .cine-copy { padding-bottom: calc(var(--head, 6rem) + 8.5rem); } .cine-on .cue { bottom: calc(var(--head, 6rem) + 4.5rem); } .cue::after { height: 1.75rem; } }
+.meter { display: none; }
+.cine-on .meter { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--btn-bg); transform: scaleX(var(--p)); transform-origin: left; }
+@keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+/* door: the first photo pushes toward you while a doorway opens on the next one */
+.cine--door .layer--a { transform: scale(calc(1 + var(--q) * 0.9)); }
+.cine--door .layer--b { clip-path: inset(calc((1 - var(--q)) * 46%) calc((1 - var(--q)) * 50%) calc((1 - var(--q)) * 18%)); transform: scale(calc(1.3 - var(--q) * 0.3 + var(--q2) * 0.12)); }
+.cine--door .layer--c { display: none; }
+.cine--door .cine-copy { align-items: center; text-align: center; }
+.cine--door .status { align-self: center; }
+.cine--door .actions { justify-content: center; }
+.cine--door .cue { right: 0; left: 0; justify-content: center; }
+/* wipe: a bright edge sweeps each photo in from the side */
+.cine--wipe .layer--b { clip-path: inset(0 0 0 calc((1 - var(--q)) * 100%)); }
+.cine--wipe .layer--c { clip-path: inset(0 calc((1 - var(--q2)) * 100%) 0 0); }
+.cine--wipe .layer--a { transform: scale(calc(1 + var(--q) * 0.12)); }
+.cine--wipe .shade::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 100%; border-left: 4px solid var(--btn-bg); transform: translateX(calc((1 - var(--q)) * 100%)); opacity: calc((1 - var(--q)) * 20); }
+/* grow: a framed photo opens up to fill the screen */
+.cine-on .cine--grow .layer--a { clip-path: inset(calc((1 - var(--q)) * 14%) calc((1 - var(--q)) * 11%) round calc((1 - var(--q)) * 2.5rem)); transform: scale(calc(1.12 - var(--q) * 0.12)); }
+.cine--grow .layer--b { opacity: var(--q2); transform: scale(calc(1.15 - var(--q2) * 0.15)); }
+.cine--grow .layer--c { display: none; }
+.cine--grow .cine-copy { align-items: center; text-align: center; justify-content: center; padding-bottom: calc(var(--head, 6rem) + 2rem); }
+.cine--grow .status { align-self: center; }
+.cine--grow .actions { justify-content: center; }
+/* deck: photos ride up over each other like cards */
+.cine--deck .layer--a { transform: scale(calc(1 - var(--q) * 0.08)); }
+.cine--deck .layer--b { transform: translateY(calc((1 - var(--q)) * 102%)); }
+.cine--deck .layer--c { transform: translateY(calc((1 - var(--q2)) * 102%)); }
+
+/* header floats over the opening */
+.js .home .top { margin-bottom: calc(var(--top, 0px) * -1); }
+.top.over { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.top.over :is(.mark, .links a, .mode) { color: var(--scrim-ink); }
+.top.over .badge { color: var(--scrim-ink); }
+.top.over .badge .b-fill { fill: transparent; }
+.top.over .mode { border-color: var(--glass); }
+.top.over a:focus-visible, .top.over .mode:focus-visible { outline-color: var(--scrim-ink); }
+@media (min-width: 960px) {
+  .links { gap: 0.25rem; padding: 0.3125rem; border-radius: 999px; background: color-mix(in oklab, var(--color-ink) 7%, transparent); }
+  .links a { padding: 0.5rem 1rem; border-radius: 999px; }
+  .links a:hover { text-decoration: none; background: color-mix(in oklab, var(--color-ink) 9%, transparent); }
+  .links a[aria-current="page"] { text-decoration: none; background: var(--color-ink); color: var(--color-paper); }
+  .top.over .links { background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .top.over .links a[aria-current="page"] { background: var(--scrim-ink); color: var(--night); }
+}
+
+/* --- moving banner --- */
+.ticker { overflow: clip; background: var(--band-bg); color: var(--band-ink); padding: 1.125rem 0; }
+.ticker div { display: flex; width: max-content; }
+.ticker span { display: inline-flex; align-items: center; white-space: nowrap; font: var(--display-weight) clamp(1.5rem, 3vw, 2.25rem)/1.2 var(--font-display); }
+.ticker span::after { content: ""; width: 1.125rem; height: 1.125rem; margin: 0 1.5rem; background: currentColor;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+@media (prefers-reduced-motion: no-preference) { .ticker div { animation: slide 45s linear infinite; } .ticker:hover div { animation-play-state: paused; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* --- section type gets louder --- */
+.block h2, .band h2, .offer h2 { font-size: clamp(2.375rem, 6vw, 5rem); line-height: 1; }
+.block .item-h { font-size: 1.5rem; line-height: 1.15; }
+.two h2 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); }
+
+/* --- steps, tips, towns --- */
+.steps, .tips { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; counter-reset: step; }
+.step { counter-increment: step; min-width: 0; }
+.step::before { content: counter(step); display: block; font: var(--display-weight) 4.5rem/1 var(--font-display); color: var(--color-accent); }
+.step h3, .tip h3 { margin: 0; font: var(--display-weight) 1.5rem/1.2 var(--font-display); color: var(--color-ink); }
+.step h3 { margin-top: 0.75rem; }
+.step p, .tip p { margin: 0.5rem 0 0; }
+.tip { border-top: 1.5px solid var(--color-ink); padding-top: 1rem; min-width: 0; }
+.o-1 .step { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); padding: 1.5rem 0; border-bottom: 1px solid var(--color-rule); }
+.o-1 .step::before { grid-row: 1 / 3; }
+.o-2 .step { background: var(--fill); padding: 1.75rem; border-radius: var(--radius-img); }
+.o-2 .step::before, .o-2 .step p { color: var(--color-ink); }
+.o-1 .tip { border: 1px solid var(--color-rule); border-radius: var(--radius-img); padding: 1.5rem; }
+.o-2 .tip { border-top: 0; border-bottom: 1px solid var(--color-rule); padding: 1.25rem 0; }
+@media (min-width: 640px) { .steps, .tips { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; } .o-1 .steps, .o-2 .tips { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+@media (min-width: 960px) {
+  .o-1 .split:has(.steps), .o-2 .split:has(.tips) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+  .o-1 .split:has(.steps) h2, .o-2 .split:has(.tips) h2 { position: sticky; top: 6.5rem; }
+  .o-1 .split .steps, .o-2 .split .tips { margin-top: 0; }
+}
+.towns, .chips { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.towns li, .chips a { display: block; padding: 0.75rem 1.25rem; border: 1.5px solid var(--color-ink); border-radius: var(--radius-btn); color: var(--color-ink); font-weight: 600; text-decoration: none; }
+.towns li { font: var(--display-weight) clamp(1.25rem, 2.4vw, 1.75rem)/1.2 var(--font-display); }
+.chips a:hover { background: var(--fill); }
+
+/* --- wide photo --- */
+.scene { display: grid; align-items: end; min-height: 88svh; overflow: clip; background: var(--night); color: var(--scrim-ink); --btn2-ink: var(--scrim-ink); }
+.scene .shot { position: absolute; inset: -8% 0; }
+.scene .shot img { border-radius: 0; }
+.scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--veil), transparent 70%); }
+.scene > .wrap { position: relative; z-index: 1; width: 100%; padding-top: 6rem; padding-bottom: 4rem; }
+.scene p { margin: 0 0 1.75rem; max-width: 16ch; font: var(--display-weight) clamp(2.5rem, 7.5vw, 6.5rem)/0.98 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; }
+.o-1 .scene .wrap { text-align: right; } .o-1 .scene p { margin-left: auto; }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .scene .shot { animation: pan linear both; animation-timeline: view(); } } }
+@keyframes pan { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
+
+/* --- before and after --- */
+.ba { position: relative; margin-top: 2rem; --x: 50%; border-radius: var(--radius-img); overflow: hidden; }
+.ba img { aspect-ratio: 4 / 3; border-radius: 0; }
+.ba .is-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); filter: sepia(0.55) saturate(0.55) brightness(0.55) contrast(0.85); }
+.ba::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: var(--scrim-ink); pointer-events: none; }
+.ba input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; background: transparent; cursor: ew-resize; -webkit-appearance: none; appearance: none; touch-action: pan-y; }
+.ba input::-webkit-slider-thumb { -webkit-appearance: none; width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 3px solid var(--scrim-ink); background: var(--btn-bg); }
+.ba input::-moz-range-thumb { width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 3px solid var(--scrim-ink); background: var(--btn-bg); }
+.ba input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -6px; }
+.ba-tag { position: absolute; bottom: 1rem; z-index: 1; padding: 0.5rem 1rem; border-radius: 999px; background: var(--veil); color: var(--scrim-ink); font-weight: 600; font-size: 0.9375rem; }
+.ba-tag--b { left: 1rem; } .ba-tag--a { right: 1rem; }
+@media (min-width: 760px) { .ba img { aspect-ratio: 16 / 8; } }
+
+/* --- printed ticket: price list, and the hours on one of the looks --- */
+.ticket, .o-1 .hours { font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; background: oklch(97% 0.008 95); color: oklch(24% 0.01 60); border: 0; max-width: 30rem; margin: 2rem auto 0; padding: 2rem 1.5rem 2.5rem; list-style: none;
+  --bite: 12px; -webkit-mask: conic-gradient(from -45deg at bottom, #000 0 90deg, transparent 0) 50% 100% / var(--bite) calc(var(--bite) / 2) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--bite) / 2) no-repeat;
+  mask: conic-gradient(from -45deg at bottom, #000 0 90deg, transparent 0) 50% 100% / var(--bite) calc(var(--bite) / 2) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--bite) / 2) no-repeat; }
+.ticket li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.625rem 0; border-bottom: 1px dashed currentColor; }
+.ticket .ticket-head { justify-content: center; font-weight: 700; font-size: 1.25rem; text-align: center; }
+.ticket span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.o-1 .hours { margin-left: 0; }
+.o-1 .hours li { border-bottom: 1px dashed oklch(60% 0.01 60); }
+.o-1 .hours .day { color: inherit; }
+.o-1 .hours .is-today { background: oklch(24% 0.01 60); color: oklch(97% 0.008 95); }
+
+/* --- item lists --- */
+.dishes--rows .dish, .dishes--index .dish { flex-direction: row; align-items: stretch; }
+.dishes--rows .dish-img, .dishes--index .dish-img { flex: 0 0 36%; aspect-ratio: auto; min-height: 9rem; }
+.dishes--rows .dish-body, .dishes--index .dish-body { padding: 1rem 1.125rem; min-width: 0; }
+.dishes--rows .dish-top, .dishes--index .dish-top { flex-wrap: wrap; gap: 0.25rem 1rem; }
+@media (min-width: 640px) { .dishes--rows, .dishes--index { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 960px) {
+  .dishes--rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dishes--rows .dish-img { min-height: 12rem; }
+  .dishes--feature .dish:first-child { grid-column: 1 / 3; grid-row: 1 / 3; }
+  .dishes--feature .dish:first-child .dish-img { flex: 1; aspect-ratio: auto; min-height: 20rem; }
+  .dishes--feature .dish:first-child .dish-body { flex: none; padding: 1.75rem; }
+  .dishes--feature .dish:first-child .dish-name { font-size: 2.5rem; }
+  /* index: huge names on the left, the photo of the one you point at on the right */
+  .dishes--index { position: relative; gap: 0; padding-right: 47%; min-height: 34rem; align-content: center; }
+  .dishes--index .dish { position: static; translate: none !important; background: none; border: 0; border-bottom: 1px solid var(--color-rule); border-radius: 0; box-shadow: none !important; overflow: visible; }
+  .dishes--index .dish-img { position: absolute; top: 0; right: 0; bottom: 0; width: 43%; border-radius: var(--hero-shape, var(--radius-img)); opacity: 0; clip-path: inset(0 0 100% 0); }
+  .dishes--index .dish:first-child .dish-img { opacity: 1; clip-path: inset(0); }
+  .dishes--index .dish:is(:hover, :focus-visible) .dish-img { opacity: 1; clip-path: inset(0); z-index: 1; }
+  .dishes--index .dish-body { padding: 1.25rem 0; }
+  .dishes--index .dish-name { font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1; }
+  .dishes--index .dish-go { display: none; }
+  .dishes--index:hover .dish:not(:hover) .dish-name { color: var(--color-muted); }
+}
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) { .dishes--index .dish-img { transition: clip-path 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; } }
+
+/* --- galleries --- */
+.gallery--strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding-bottom: 1rem; scrollbar-width: thin; margin-right: calc(50% - 50vw); }
+.gallery--strip .shot { flex: 0 0 min(78%, 24rem); scroll-snap-align: start; }
+.gallery--strip .shot:first-child img, .gallery--strip img { aspect-ratio: 3 / 4; height: auto; }
+.gallery--even .shot:first-child { grid-column: auto; grid-row: auto; }
+.gallery--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery--even .shot:first-child img, .gallery--even img { aspect-ratio: 1; height: auto; }
+@media (min-width: 960px) { .gallery--even { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 2.5rem; } .gallery--even .shot:nth-child(even) img { translate: 0 1.5rem; } }
+
+/* --- giant name at the very bottom --- */
+.giant { margin: 2rem 0 0; text-align: center; white-space: nowrap; overflow: clip; font: var(--display-weight) min(15rem, calc(165vw / var(--n)))/1 var(--font-display); color: color-mix(in oklab, var(--color-ink) 12%, transparent); }
+.foot nav { display: grid; justify-items: start; gap: 0.25rem; align-content: start; }
+.foot nav a { padding: 0.25rem 0; color: var(--color-ink); }
+.foot strong { display: block; margin-bottom: 0.5rem; }
+@media (min-width: 640px) { .foot .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; } }
+@media (min-width: 960px) { .foot .wrap { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }
+
+/* --- each theme's own pattern, photo shape and heading mark --- */
+.band, .offer { background-image: var(--motif); background-size: var(--motif-size, auto); --m: color-mix(in oklab, currentColor 9%, transparent); }
+.t-hedgerow { --motif: repeating-linear-gradient(135deg, var(--m) 0 2px, transparent 2px 18px); }
+.t-atelier { --motif: repeating-linear-gradient(90deg, var(--m) 0 1px, transparent 1px 28px); }
+.t-solstice { --motif: radial-gradient(var(--m) 3px, transparent 3.5px); --motif-size: 22px 22px; }
+.t-harbor { --motif: linear-gradient(var(--m) 1px, transparent 1px), linear-gradient(90deg, var(--m) 1px, transparent 1px); --motif-size: 32px 32px; }
+.t-tidewater { --motif: radial-gradient(circle at 50% 100%, transparent 14px, var(--m) 14.5px 16px, transparent 16.5px); --motif-size: 34px 17px; }
+.t-forge { --motif: repeating-linear-gradient(45deg, var(--m) 0 10px, transparent 10px 20px); }
+.t-orchard { --motif: radial-gradient(circle at 25% 25%, var(--m) 5px, transparent 5.5px), radial-gradient(circle at 75% 75%, var(--m) 5px, transparent 5.5px); --motif-size: 48px 48px; }
+.t-velvet { --motif: repeating-linear-gradient(60deg, var(--m) 0 1px, transparent 1px 26px), repeating-linear-gradient(-60deg, var(--m) 0 1px, transparent 1px 26px); }
+.t-signal { --motif: repeating-linear-gradient(115deg, var(--m) 0 40px, transparent 40px 120px); }
+.t-cantina { --motif: linear-gradient(135deg, var(--m) 25%, transparent 25%), linear-gradient(225deg, var(--m) 25%, transparent 25%); --motif-size: 28px 28px; }
+.t-atelier, .t-velvet { --hero-shape: 999px 999px 0 0; }
+.t-tidewater { --hero-shape: 8rem 1.25rem 8rem 1.25rem; }
+.t-orchard { --hero-shape: 2.5rem; }
+.t-signal { --hero-shape: 0.75rem 0.75rem 6rem 0.75rem; }
+.t-tidewater .block h2::after { height: 8px; background: radial-gradient(circle at 8px 0, transparent 6px, var(--color-accent) 6.5px 8px, transparent 8.5px) 0 0 / 16px 8px repeat-x; }
+.t-forge .block h2::after { width: 6rem; height: 8px; background: repeating-linear-gradient(115deg, var(--color-accent) 0 10px, transparent 10px 18px); }
+.t-orchard .block h2::after { width: 2.5rem; height: 2px; background: var(--color-accent); }
+.t-velvet .block h2::after { height: 1px; width: 7rem; background: linear-gradient(90deg, var(--color-accent), transparent); }
+.t-signal .block h2::after { width: 5rem; height: 8px; background: linear-gradient(90deg, var(--band-bg) 60%, var(--color-accent) 60%); border-radius: 2px; }
+.t-cantina .block h2::after { height: 10px; background: linear-gradient(135deg, var(--color-accent) 50%, transparent 50%) 0 0 / 10px 10px repeat-x; }
+:is(.t-forge, .t-harbor, .t-signal) :is(h1, h2, .ticker span, .scene p, .cine-end li a, .giant) { text-transform: uppercase; }
+.t-forge :is(h1, h2) { line-height: 0.92; }
+.t-signal :is(h1, h2) { font-stretch: 112%; }
+.t-signal .stage h1 { font-size: clamp(2.5rem, 9.5vw, 8.5rem); }
+.t-signal .stage h1:is(.long, .xlong) { font-size: clamp(2rem, 6.2vw, 5.75rem); }
+.t-cantina :is(h1, h2, .mark) { line-height: 1.12; }
+.t-cantina .stage h1 { font-size: clamp(2.5rem, 9.5vw, 8rem); line-height: 1; }
+.t-cantina .stage h1:is(.long, .xlong) { font-size: clamp(2.125rem, 6.2vw, 5.5rem); }
 :root {
-  --color-paper: oklch(96.5% 0.008 235); --color-paper-2: oklch(93% 0.014 235); --color-paper-3: oklch(88% 0.025 235);
-  --color-ink: oklch(25% 0.055 255); --color-ink-2: oklch(35% 0.05 255); --color-muted: oklch(45% 0.035 250); --color-rule: oklch(81% 0.022 240);
-  --color-accent: oklch(52% 0.16 42); --color-accent-ink: oklch(98% 0.01 60); --color-focus: oklch(50% 0.16 255);
-  --btn-bg: var(--color-accent); --btn-ink: var(--color-accent-ink); --btn-line: var(--color-accent); --btn-hover: oklch(46% 0.15 42);
-  --btn2-ink: var(--color-ink); --band-bg: var(--color-ink); --band-ink: var(--color-paper); --band-focus: oklch(80% 0.13 65);
-  --fill: var(--color-paper-3); --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --display-weight: 700; --tracking-display: -0.02em; --radius-btn: 6px; --radius-img: 0; --shadow-ink: oklch(18% 0.05 255 / 0.4); --scrim: oklch(12% 0.01 60 / 0.88); --scrim-ink: oklch(96% 0.01 80);
+  --color-paper: oklch(96% 0.014 185); --color-paper-2: oklch(92.5% 0.025 185); --color-paper-3: oklch(87% 0.04 185); --color-ink: oklch(27% 0.055 205); --color-ink-2: oklch(35% 0.05 205); --color-muted: oklch(43% 0.045 205); --color-rule: oklch(80% 0.03 190); --color-accent: oklch(82% 0.16 80); --color-accent-ink: oklch(25% 0.055 205); --color-focus: oklch(45% 0.1 215); --btn-bg: oklch(82% 0.16 80); --btn-ink: oklch(25% 0.055 205); --btn-line: oklch(82% 0.16 80); --btn-hover: oklch(77% 0.16 76); --btn2-ink: oklch(27% 0.055 205); --band-bg: oklch(30% 0.06 205); --band-ink: oklch(96% 0.02 185); --band-focus: oklch(82% 0.16 80); --fill: oklch(89% 0.08 85); --shadow-ink: oklch(25% 0.05 205 / 0.4); --font-display: "Young Serif", ui-serif, Georgia, serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif; --display-weight: 400; --tracking-display: -0.012em; --radius-btn: 999px; --radius-img: 1.25rem; --scrim: oklch(12% 0.01 60 / 0.88); --scrim-ink: oklch(96% 0.01 80); --color-paper: oklch(22% 0.042 210); --color-paper-2: oklch(26% 0.046 210); --color-paper-3: oklch(31% 0.05 208); --color-ink: oklch(95% 0.02 185); --color-ink-2: oklch(87% 0.025 185); --color-muted: oklch(76% 0.035 190); --color-rule: oklch(40% 0.045 205); --color-accent: oklch(82% 0.16 80); --color-accent-ink: oklch(22% 0.042 210); --color-focus: oklch(85% 0.14 85); --btn-bg: oklch(82% 0.16 80); --btn-ink: oklch(22% 0.042 210); --btn-line: oklch(82% 0.16 80); --btn-hover: oklch(87% 0.14 85); --btn2-ink: oklch(95% 0.02 185); --band-bg: oklch(91% 0.045 185); --band-ink: oklch(25% 0.055 205); --band-focus: oklch(45% 0.1 215); --fill: oklch(37% 0.06 200); --shadow-ink: oklch(0% 0 0 / 0.55);
 }
 :root[data-mode="alt"] {
-  --color-paper: oklch(21% 0.045 255); --color-paper-2: oklch(25% 0.048 255); --color-paper-3: oklch(31% 0.05 255);
-  --color-ink: oklch(95% 0.01 235); --color-ink-2: oklch(86% 0.015 235); --color-muted: oklch(74% 0.025 240); --color-rule: oklch(38% 0.045 255);
-  --color-accent: oklch(74% 0.15 58); --color-accent-ink: oklch(20% 0.045 255); --color-focus: oklch(80% 0.13 65);
-  --btn-bg: var(--color-accent); --btn-ink: var(--color-accent-ink); --btn-line: var(--color-accent); --btn-hover: oklch(80% 0.13 62);
-  --btn2-ink: oklch(95% 0.01 235); --band-bg: oklch(95% 0.01 235); --band-ink: oklch(23% 0.05 255); --band-focus: oklch(50% 0.16 255);
-  --fill: oklch(34% 0.055 255); --shadow-ink: oklch(0% 0 0 / 0.55);
-}</style></head><body class="t-harbor"><div class="notice"><p>Sample design by bmoneys Designs. This is not the official website of Stofan Painting and is not affiliated with or endorsed by them.</p><a class="btn btn--sm" href="https://elevenlabs.io/app/talk-to?agent_id=agent_6401mad6j1wtfrgvd7msqv27kp6a" target="_blank" rel="noopener">Ask our AI assistant</a></div><header class="top"><div class="wrap"><a class="mark" href="../"><svg class="badge b-sm" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="r-mark" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1 -94 0"/></defs><circle cx="60" cy="60" r="58" class="b-fill"/><circle cx="60" cy="60" r="56" class="b-line"/><circle cx="60" cy="60" r="37" class="b-line"/><g class="b-ring"><text font-size="10.5"><textPath href="#r-mark" textLength="262" lengthAdjust="spacing">STOFAN PAINTING, TOMS RIVER NJ</textPath></text></g><text x="60" y="60" class="b-init" text-anchor="middle" dominant-baseline="central">SP</text></svg><span>Stofan Painting</span></a><nav class="links" aria-label="Pages"><a href=".././">Home</a><a href="../menu/">Services</a><a href="../photos/">Photos</a><a href="../contact/" aria-current="page">Contact</a></nav><button class="mode" type="button" data-mode-toggle hidden aria-label="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="i-moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="i-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><a class="btn btn--sm" href="tel:7328902428">Call</a></div></header><main><section class="hero hero--page"><figure class="shot"><img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="100vw" alt="Living room with painted walls" fetchpriority="high" decoding="async"></figure><div class="wrap hero-in"><div class="panel"><h1>Contact</h1><p class="lede">Stofan Painting</p></div></div></section><section class="block"><div class="wrap narrow"><div><h2>Get in touch</h2><dl class="contact"><div><dt class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></dt><dd class="label">Phone</dd><dd><a href="tel:7328902428">(732) 890-2428</a></dd></div><div><dt class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></dt><dd class="label">Email</dd><dd><a href="mailto:milanstofan88@gmail.com">milanstofan88@gmail.com</a></dd></div><div><dt class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></dt><dd class="label">Facebook</dd><dd><a href="https://www.facebook.com/stofanpainting">Follow us</a></dd></div></dl></div></div></section></main><footer class="foot"><div class="wrap"><div><strong>Stofan Painting</strong><p><a href="tel:7328902428">(732) 890-2428</a></p></div><div><p>Sample made by bmoneys Designs. Not affiliated with Stofan Painting.</p><a class="btn btn--sm" href="https://elevenlabs.io/app/talk-to?agent_id=agent_6401mad6j1wtfrgvd7msqv27kp6a" target="_blank" rel="noopener">Ask our AI assistant</a><p>Sample photos from Unsplash. Map data from Google.</p></div></div></footer><a class="callbar" href="tel:7328902428">Tap to call</a><script>(function(){
+  --color-paper: oklch(96% 0.014 185); --color-paper-2: oklch(92.5% 0.025 185); --color-paper-3: oklch(87% 0.04 185); --color-ink: oklch(27% 0.055 205); --color-ink-2: oklch(35% 0.05 205); --color-muted: oklch(43% 0.045 205); --color-rule: oklch(80% 0.03 190); --color-accent: oklch(82% 0.16 80); --color-accent-ink: oklch(25% 0.055 205); --color-focus: oklch(45% 0.1 215); --btn-bg: oklch(82% 0.16 80); --btn-ink: oklch(25% 0.055 205); --btn-line: oklch(82% 0.16 80); --btn-hover: oklch(77% 0.16 76); --btn2-ink: oklch(27% 0.055 205); --band-bg: oklch(30% 0.06 205); --band-ink: oklch(96% 0.02 185); --band-focus: oklch(82% 0.16 80); --fill: oklch(89% 0.08 85); --shadow-ink: oklch(25% 0.05 205 / 0.4); --font-display: "Young Serif", ui-serif, Georgia, serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif; --display-weight: 400; --tracking-display: -0.012em; --radius-btn: 999px; --radius-img: 1.25rem; --scrim: oklch(12% 0.01 60 / 0.88); --scrim-ink: oklch(96% 0.01 80);
+}</style></head><body class="t-tidewater o-2"><div class="notice"><p>Sample design by bmoneys Designs. This is not the official website of Stofan Painting and is not affiliated with or endorsed by them.</p><a class="btn btn--sm" href="https://elevenlabs.io/app/talk-to?agent_id=agent_6401mad6j1wtfrgvd7msqv27kp6a" target="_blank" rel="noopener">Ask our AI assistant</a></div><header class="top"><div class="wrap"><a class="mark" href="../"><svg class="badge b-sm" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="r-mark" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1 -94 0"/></defs><circle cx="60" cy="60" r="58" class="b-fill"/><circle cx="60" cy="60" r="56" class="b-line"/><circle cx="60" cy="60" r="37" class="b-line"/><g class="b-ring"><text font-size="10.5"><textPath href="#r-mark" textLength="262" lengthAdjust="spacing">STOFAN PAINTING, TOMS RIVER NJ</textPath></text></g><text x="60" y="60" class="b-init" text-anchor="middle" dominant-baseline="central">SP</text></svg><span>Stofan Painting</span></a><nav class="links" aria-label="Pages"><a href=".././">Home</a><a href="../menu/">Services</a><a href="../about/">About</a><a href="../photos/">Photos</a><a href="../contact/" aria-current="page">Contact</a></nav><button class="mode" type="button" data-mode-toggle hidden aria-label="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="i-moon" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="i-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button><a class="btn btn--sm" href="tel:7328902428">Call</a></div></header><main><section class="hero hero--page"><figure class="shot"><img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&amp;fit=crop&amp;q=70&amp;w=1080" srcset="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&amp;fit=crop&amp;q=70&amp;w=640 640w, https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&amp;fit=crop&amp;q=70&amp;w=1080 1080w, https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&amp;fit=crop&amp;q=70&amp;w=1600 1600w" sizes="100vw" alt="Living room with painted walls" fetchpriority="high" decoding="async"></figure><div class="wrap hero-in"><div class="panel"><h1>Contact</h1><p class="lede">Stofan Painting</p></div></div></section><section class="block"><div class="wrap narrow"><div><h2>Get in touch</h2><dl class="contact"><div><dt class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></dt><dd class="label">Phone</dd><dd><a href="tel:7328902428">(732) 890-2428</a></dd></div><div><dt class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></dt><dd class="label">Email</dd><dd><a href="mailto:milanstofan88@gmail.com">milanstofan88@gmail.com</a></dd></div><div><dt class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></dt><dd class="label">Facebook</dd><dd><a href="https://www.facebook.com/stofanpainting">Follow us</a></dd></div></dl></div></div></section></main><footer class="foot"><div class="wrap"><div><strong>Stofan Painting</strong><p><a href="tel:7328902428">(732) 890-2428</a></p></div><nav aria-label="Footer"><strong>Pages</strong><a href=".././">Home</a><a href="../menu/">Services</a><a href="../about/">About</a><a href="../photos/">Photos</a><a href="../contact/" aria-current="page">Contact</a></nav><div><p>Sample made by bmoneys Designs. Not affiliated with Stofan Painting.</p><a class="btn btn--sm" href="https://elevenlabs.io/app/talk-to?agent_id=agent_6401mad6j1wtfrgvd7msqv27kp6a" target="_blank" rel="noopener">Ask our AI assistant</a><p>Sample photos from Unsplash. Map data from Google.</p></div></div><p class="giant" style="--n:15" aria-hidden="true">Stofan Painting</p></footer><a class="callbar" href="tel:7328902428">Tap to call</a><script>(function(){
 var doc=document.documentElement;doc.classList.add('js');
 var intro=document.querySelector('[data-intro]');
 if(intro&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var seen=false,key='bm-intro:'+intro.getAttribute('data-intro');
@@ -359,12 +579,21 @@ if(today==='Closed')txt='Closed today';
 else if(p.length===2){var a=mins(p[0]),b=mins(p[1]);if(a!==null&&b!==null){if(b<=a)b+=1440;
 if(cur>=a&&cur<b){open=true;txt='Open now, closes '+p[1].trim();}else if(cur<a)txt='Opens today at '+p[0].trim();else txt='Closed for today';}}
 if(txt){st.querySelector('span').textContent=txt;st.hidden=false;if(open)st.classList.add('is-open');}}
-var top=document.querySelector('.top'),busy=false;
-if(top)addEventListener('scroll',function(){if(busy)return;busy=true;requestAnimationFrame(function(){
-top.classList.toggle('is-small',scrollY>40);busy=false;});},{passive:true});
+var top=document.querySelector('.top'),cine=document.querySelector('.cine'),busy=false;
+function size(){if(!cine)return;doc.style.setProperty('--top',top.offsetHeight+'px');
+doc.style.setProperty('--head',top.offsetTop+'px');}
+function frame(){busy=false;top.classList.toggle('is-small',scrollY>40);if(!cine)return;
+var b=cine.getBoundingClientRect(),h=innerHeight,on=doc.classList.contains('cine-on');
+var p=on?Math.min(1,Math.max(0,-b.top/(b.height-2*h))):0;
+cine.style.setProperty('--p',p.toFixed(4));cine.classList.toggle('past',p>0.5);
+top.classList.toggle('over',b.bottom-(on?h:0)>80);}
+if(top){if(cine){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)doc.classList.add('cine-on');size();addEventListener('resize',function(){size();frame();});}
+frame();addEventListener('scroll',function(){if(busy)return;busy=true;requestAnimationFrame(frame);},{passive:true});}
+document.querySelectorAll('.ba').forEach(function(el){el.querySelector('input').addEventListener('input',function(e){
+el.style.setProperty('--x',e.target.value+'%');});});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.block h2,.block .story,.rows li,.dish,.parts li,.gallery .shot,.way,.faq details,.fact,.good div,.hours li,.contact div,.addr,.map,.band .figure').forEach(function(el,i){
+document.querySelectorAll('.block h2,.block .story,.rows li,.dish,.parts li,.gallery .shot,.way,.step,.tip,.towns li,.chips li,.ba,.ticket,.faq details,.fact,.good div,.hours li,.contact div,.addr,.map,.band .figure').forEach(function(el,i){
 el.classList.add('reveal');el.style.transitionDelay=(i%6)*70+'ms';io.observe(el);});}
 var ms=document.querySelector('[data-menu-search]');
 if(ms){ms.hidden=false;var inp=ms.querySelector('input'),none=ms.querySelector('p'),items=document.querySelectorAll('#menu .dish');
